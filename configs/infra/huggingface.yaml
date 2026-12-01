@@ -1,0 +1,11 @@
+# Set an existing dataset repository to enable mirroring the release folder or bucket.
+repo_id: null
+revision: main
+
+# Keep temporary S3 downloads near this size; a single larger file needs extra disk space.
+buffer_gb: 20
+poll_seconds: 60
+
+# Local runs use HF_TOKEN or the saved Hugging Face login.
+# AWS workers can read the token using this Secrets Manager name or ARN.
+token_secret: null

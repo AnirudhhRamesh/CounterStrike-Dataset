@@ -1,0 +1,55 @@
+@font-face { font-family:Rajdhani; src:url("hud/assets/fonts/Rajdhani-Medium.ttf") format("truetype"); font-weight:500; }
+@font-face { font-family:Rajdhani; src:url("hud/assets/fonts/Rajdhani-SemiBold.ttf") format("truetype"); font-weight:600; }
+:root { color-scheme:dark; font-family:Inter,Arial,sans-serif; background:#101518; color:#ecf2f2; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { max-width:1920px; margin:auto; padding:26px clamp(12px,2.4vw,42px); }
+header,nav,.controls,.info { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+header { justify-content:space-between; border-bottom:1px solid #334145; padding-bottom:18px; }
+h1 { font-size:clamp(25px,2.3vw,36px); letter-spacing:-.045em; margin:0; }
+label,footer,.info,#status { color:#b3c2c5; font-size:13px; }
+label { display:inline-flex; align-items:center; gap:6px; }
+button,select { background:#20292e; color:#ecf2f2; border:1px solid #425158; border-radius:5px; padding:6px 9px; cursor:pointer; font:inherit; }
+button:hover,select:hover { background:#2c393f; }
+button:focus-visible,select:focus-visible,input:focus-visible { outline:2px solid #8be4b7; }
+button:disabled { opacity:.55; }
+.transport { padding:16px 0 8px; }
+.controls { gap:6px; font-size:13px; }
+#play { background:#a4edbf; border-color:#a4edbf; color:#143322; min-width:64px; font-weight:700; }
+#time,#tick { font-family:monospace; font-variant-numeric:tabular-nums; }
+#time { margin:0 auto 0 6px; }
+input { accent-color:#a4edbf; }
+#seek { width:100%; margin:12px 0 0; cursor:pointer; }
+.timeline { position:relative; height:14px; background:linear-gradient(transparent 45%,#39484c 46% 54%,transparent 55%); }
+.mark { padding:0; position:absolute; height:8px; width:5px; top:3px; transform:translateX(-50%); background:#ef9a83; border:0; border-radius:2px; }
+.mark.objective { background:#f4c965; } .mark.result { background:#b7c9cd; }
+.info { justify-content:space-between; } .info select { max-width:48vw; font-size:12px; }
+#status { min-height:16px; margin:4px 0 10px; } #error { color:#ffb4a2; }
+h2 { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; margin:16px 0 8px; }
+i { display:inline-block; width:9px; height:9px; border-radius:50%; flex:none; }
+.ct { background:#7db9ea; }.t { background:#d3aa66; }
+.row { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(2px,.55vw,10px); }
+article { min-width:0; background:#1c2428; border:1px solid #354147; border-radius:6px; overflow:hidden; }
+article.listening { border-color:#9be5b6; }
+.player { width:100%; display:flex; gap:6px; align-items:center; background:none; border:0; font-size:clamp(10px,.85vw,14px); text-align:left; padding:5px 6px; }
+.player span { margin-left:auto; color:#a4edbf; }
+.picture { position:relative; aspect-ratio:16/9; background:#070a0c; overflow:hidden; }
+video,.game-hud { width:100%; height:100%; display:block; position:absolute; inset:0; }
+video { object-fit:fill; }.game-hud { pointer-events:none; }
+.ended { position:absolute; inset:0; display:grid; place-items:center; color:white; font:600 clamp(9px,.72vw,13px)/1.35 monospace; background:#0b0e12e6; }
+.ended:empty { display:none; }
+.wave { width:100%; height:30px; display:block; cursor:crosshair; }
+.events { margin:0 3px; height:12px; }
+footer { border-top:1px solid #334145; margin-top:20px; padding:14px 0; }
+.legend-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.legend-heading h2 { margin:0; color:#ecf2f2; }
+#legend { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+#legend > div { display:grid; gap:5px; padding:10px; border:1px solid #354147; border-radius:6px; }
+#legend strong { color:#ecf2f2; }
+.color-sample { display:grid; grid-template-columns:2.4em auto max-content; align-items:center; gap:.5em; font-size:12px; }
+#legend .color-sample { grid-template-columns:minmax(2em,1fr) 4em max-content; }
+.color-sample i { width:100%; height:1.5em; border-radius:2px; }
+.color-sample code { color:#ecf2f2; }
+@media(max-width:900px) { #legend { grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr)); } }
+@media(max-width:650px) { main { padding:12px 5px; } .player { gap:1px; } .player span { font-size:8px; } .controls { gap:3px; } .controls button { padding:4px; } }
+[hidden] { display:none !important; }

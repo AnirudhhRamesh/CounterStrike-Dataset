@@ -1,0 +1,29 @@
+services:
+  renderer:
+    image: counterstrike-nvenc
+    init: true
+    hostname: ${CS2_HOSTNAME}
+    user: ${CS2_UID}:${CS2_GID}
+    gpus: all
+    runtime: nvidia
+    security_opt:
+      - seccomp=unconfined
+      - apparmor=counterstrike-steam
+    shm_size: 1gb
+    env_file: ${CAPTURE_WORK}/capture.env
+    tmpfs:
+      - /tmp/.X11-unix:mode=1777
+    volumes:
+      - "${CAPTURE_WORK}/home:${RENDER_HOME}"
+      - "${CAPTURE_WORK}/steam:${STEAM_ROOT}"
+      - "${CAPTURE_WORK}:${CAPTURE_WORK}"
+      - type: bind
+        source: ${CS2_XORG_SOCKET}
+        target: ${CS2_XORG_SOCKET}
+        read_only: true
+        bind:
+          create_host_path: false
+      - "/dev/null:${CS2_GAME}/csgo/panorama/videos/intro.webm:ro"
+      - "/dev/null:${CS2_GAME}/csgo/panorama/videos/intro720p.webm:ro"
+    entrypoint: [python3, -u, -m, renderer.cs2]
+    command: [--worker]

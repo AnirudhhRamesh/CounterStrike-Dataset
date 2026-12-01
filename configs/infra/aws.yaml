@@ -1,0 +1,64 @@
+# Install SkyPilot on the submitting machine and launch from the project directory.
+# Workers need access to this run's S3 files, SQS queues and DynamoDB table.
+region: us-east-1
+
+# Optional release bucket/prefix. When unset, create a separate bucket named after this run.
+release: null
+visibility_seconds: 900
+retry_seconds: 30
+max_attempts: 5
+
+# Empty downstream queues may be waiting for upstream work; keep workers available for it.
+worker_idle_seconds: 3600
+worker_drain_seconds: 120
+
+# Set prepared AMIs containing Python 3.12 and uv. Render workers also need CS2,
+# Docker and NVIDIA support; mask workers need matching assets or the matching game installation.
+# Pool counts are EC2 machines; render.yaml controls CS2 containers within each machine.
+# A count of zero queues work without starting that pool, for an already running fleet.
+workers:
+  preprocess:
+    count: 1
+    resources:
+      instance_type: m7i.4xlarge
+      image_id: null
+      disk_size: 256
+      use_spot: false
+  render:
+    count: 8
+    resources:
+      instance_type: g6.4xlarge
+      image_id: null
+      disk_size: 512
+      use_spot: false
+  # Run QA on CPUs without using GPU quota.
+  postprocess:
+    count: 1
+    resources:
+      instance_type: m7i.4xlarge
+      image_id: null
+      disk_size: 512
+      use_spot: false
+  # Draw masks on the GPU using headless OpenGL.
+  annotate:
+    count: 1
+    resources:
+      instance_type: g6.4xlarge
+      image_id: null
+      disk_size: 512
+      use_spot: false
+  pack:
+    count: 1
+    resources:
+      instance_type: m7i.4xlarge
+      image_id: null
+      disk_size: 512
+      use_spot: false
+  # Copy packed matches to Hugging Face without using rendering machines.
+  upload:
+    count: 1
+    resources:
+      instance_type: m7i.xlarge
+      image_id: null
+      disk_size: 256
+      use_spot: false

@@ -1,0 +1,9 @@
+# Split whole matches so rounds from the same match cannot appear in both training and evaluation.
+# This avoids leaking the same players' styles and match-specific gameplay patterns across splits.
+splits:
+  train: 0.8  # About 80% of matches for training.
+  val: 0.1    # About 10% for validation.
+  test: 0.1   # About 10% for testing.
+
+  # Use the same seed to repeat the split, or change it to get a different split.
+  seed: 42

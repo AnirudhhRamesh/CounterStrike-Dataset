@@ -1,0 +1,49 @@
+# Reject the whole round if any clip has a verification flag.
+# Reject a frozen view when the image has visible detail and the demo shows movement.
+
+# Decode video on the GPU.
+decoder: cuda
+
+# This release has 32 video frames per second.
+fps: 32
+
+# Compare small copies of the frames to keep the checks quick.
+thumbnail_width: 128
+thumbnail_height: 72
+comparison_frames: 16
+
+# Reject a clip only when every decoded frame is almost entirely black.
+# Dark gameplay and temporary black sections do not reject the clip.
+black_pixel_threshold: 4  # Brightness ranges from 0 for black to 255 for white.
+black_pixel_fraction: 0.999  # At least 99.9% of pixels must be this close to black.
+
+# Look for an unchanged view, allowing small changes from video compression.
+freeze_difference: 0.15
+freeze_seconds: 0.5
+freeze_min_scene_std: 3.0  # Ignore almost blank views, such as smoke.
+
+# Confirm a frozen view only when the demo shows the player moving or turning.
+motion_units: 16.0
+motion_degrees: 2.0  # Minimum change in the camera angle.
+
+# Check for long silences, very loud samples and audio that ends at the wrong time.
+audio_silence_seconds: 10.0
+audio_silence_amplitude: 0.00001
+audio_clipping_amplitude: 0.999
+audio_clipping_fraction: 0.01
+audio_duration_tolerance: 0.001  # Allowed timing difference in seconds.
+
+# Look for two players showing almost the same view at the same demo ticks.
+duplicate_difference: 1.0
+duplicate_fraction: 0.9  # At least 90% of compared views must match.
+duplicate_min_samples: 8
+
+# Check every depth frame; sample pixels every eight rows and columns.
+# Reject brief near-maximum flashes. Other jumps are saved for human review.
+depth:
+  sample_stride: 8
+  maximum_value: 65534
+  clear_fraction: 0.95
+  neighbor_fraction: 0.50
+  fraction_change: 0.35
+  mean_change: 0.20

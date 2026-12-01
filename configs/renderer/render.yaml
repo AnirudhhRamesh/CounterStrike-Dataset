@@ -1,0 +1,65 @@
+capture_backend: vulkan_nvenc
+
+# Save player poses and cameras to generate masks after rendering.
+capture_poses: true
+
+# Save the original GPU depth alongside RGB; enable capture_poses to keep the frames aligned.
+capture_depth: false
+
+# Keep compiled shaders outside the project so new containers can reuse them.
+shader_cache: ~/.cache/counterstrike/shaders
+
+# Five containers were tested on G6.4xlarge with the newer game build; use auto for conservative sizing.
+containers: 5  # auto | num_containers
+
+video:
+  width: 1280
+  height: 720
+  # Use a frame rate that divides the 64-Hz demo ticks exactly, such as 16, 32 or 64.
+  fps: 32
+
+  codec: h264_nvenc
+  preset: p5
+  tune: hq
+  rc: vbr
+  cq: 30
+  pixel_format: yuv420p
+
+audio:
+  codec: flac
+  compression_level: 5
+
+# Use Valve's High preset with Medium textures at native resolution with 4x MSAA.
+game:
+  threads: 4
+
+  video_settings:
+    setting.shaderquality: '1'
+    setting.r_texturefilteringquality: '3'
+    setting.msaa_samples: '4'
+    setting.r_csgo_cmaa_enable: '0'
+    setting.videocfg_shadow_quality: '2'
+    setting.videocfg_dynamic_shadows: '1'
+    setting.videocfg_texture_detail: '1'
+    setting.videocfg_particle_detail: '2'
+    setting.videocfg_ao_detail: '2'
+    setting.videocfg_hdr_detail: '-1'
+    setting.videocfg_fsr_detail: '0'
+
+  cvars:
+    r_motionblur: '0'
+    r_csgo_cmaa_enable: '0'
+    mat_vsync: '0'
+    mat_software_aa_strength: '0'
+    mat_software_aa_strength_vgui: '0'
+    r_drawparticles: '1'
+    r_drawtracers_firstperson: '0'
+    cl_disable_ragdolls: '0'
+    fps_max: '0'
+    cl_demo_predict: '0'
+    cl_trueview_show_status: '0'
+    r_drawpanorama: '0'
+    r_drawui: '0'
+    cl_drawhud: '0'
+    voice_modenable: '0'
+    r_drawviewmodel: '1'

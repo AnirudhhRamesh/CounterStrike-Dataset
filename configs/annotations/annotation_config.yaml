@@ -1,0 +1,14 @@
+# Use collision geometry from the same CS2 client build as the rendered maps.
+map_version: 2000930
+
+# Check every captured frame. Lower values must divide the rendered frame rate.
+sample_hz: 32
+
+# Approximate player bounds in game units; these are not animated model boxes.
+player_half_width: 16.0
+standing_height: 72.0
+crouching_height: 54.0
+
+# Mark sightlines that cross an approximate smoke cloud as uncertain.
+smoke_radius: 144.0
+smoke_center_height: 60.0

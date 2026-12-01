@@ -1,0 +1,73 @@
+[project]
+name = "counterstrike"
+version = "0.1.0"
+description = "CounterStrike demo rendering and dataset tools"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+# Install the extras needed for rendering, dataset tools or AWS workers.
+[project.optional-dependencies]
+renderer = [
+    "numpy>=2,<3",
+    "pyyaml>=6,<7",
+    "pandas>=2,<4",
+    "pyarrow>=18",
+    "tqdm>=4.67,<5",
+]
+dataset = [
+    "av>=16,<20",
+    "awpy==3.3.0",
+    "demoparser2==0.42.1+cs2.1",
+    "huggingface-hub>=1,<2",
+    "numpy>=2,<3",
+    "pandas>=2.2,<4",
+    "polars>=2,<3",
+    "pyarrow>=19,<26",
+    "pyyaml>=6,<7",
+    "tqdm>=4.67,<5",
+]
+infra = [
+    "boto3>=1.35,<2",
+    "tqdm>=4.67,<5",
+]
+masks = ["moderngl>=5.13,<6"]
+upload = ["huggingface-hub>=1,<2"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = [
+    "src/CounterStrike/renderer",
+    "src/CounterStrike/dataset",
+    "src/CounterStrike/visualizer",
+    "src/CounterStrike/infra",
+    "src/CounterStrike/pipeline.py",
+]
+sources = ["src/CounterStrike"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"configs" = "configs"
+
+[dependency-groups]
+dev = ["ruff>=0.9", "pytest>=8,<10", "pytest-subtests>=0.15", "moto[s3,sqs,dynamodb]>=5,<6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+demoparser2 = { path = "tools/demoparser2/demoparser2-0.42.1+cs2.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl" }
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/configs", "/scripts", "/tools/annotations", "/tools/demoparser2", "/tests", "/pyproject.toml", "/uv.lock"]

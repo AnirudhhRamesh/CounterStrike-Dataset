@@ -1,0 +1,15 @@
+{
+  "file": "libserver_14152.so",
+  "sha256": "54e27fadb8ce60e0a7438c777b3004915c6fc1f16026b2b948aa4103b2f850bb",
+  "size_bytes": 1680656,
+  "source_url": "https://raw.githubusercontent.com/akiver/cs-demo-manager/5e36e4a08da6529037abb76a96f98100864ca504/static/cs2/libserver_14152.so",
+  "upstream_commit": "5e36e4a08da6529037abb76a96f98100864ca504",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "tested_game_builds": [
+    {
+      "patch": "1.41.4.1",
+      "steam_build_id": "22627914"
+    }
+  ]
+}
