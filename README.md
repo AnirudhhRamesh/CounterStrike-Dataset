@@ -62,11 +62,11 @@ print(sample["sample_key"], sample["rgb"].shape)
 
 ## Releases
 
-The dataset family shares a unified 8-map capture, QA, annotation, and WebDataset packing pipeline across **Ancient, Anubis, Cache, Dust II, Inferno, Mirage, Nuke, and Overpass** (`recon ⊂ 1k ⊂ 25k`, and `10k` is the Dust II portion of `25k`). A round enters a release only when all 10 POVs pass automated media and label QA.
+The dataset family shares a unified 8-map capture, QA, annotation, and WebDataset packing pipeline across **Ancient, Anubis, Cache, Dust II, Inferno, Mirage, Nuke, and Overpass** (`0.1k ⊂ 1k ⊂ 25k`, and `10k` is the Dust II portion of `25k`). A round enters a release only when all 10 POVs pass automated media and label QA.
 
 | Release | Status | Maps | Modalities | Clips | POV-Hours | Sync Hours |
 |---|---|---|---|---:|---:|---:|
-| **CounterStrike-0.1K** (`recon`) | ✅ Uploaded | 8 maps | RGB, audio, actions, states, events, cameras, poses, boxes, masks, **depth**<sup>1</sup> | 7,580 | 137.62 | 18.25 |
+| **CounterStrike-0.1K** (`0.1k`) | ✅ Uploaded | 8 maps | RGB, audio, actions, states, events, cameras, poses, boxes, masks, **depth**<sup>1</sup> | 7,580 | 137.62 | 18.25 |
 | **CounterStrike-1K** (`1k`) | ✅ Uploaded | 8 maps | RGB, audio, actions, states, events, cameras, poses, boxes, masks | 65,080 | 1,208.91 | 159.40 |
 | **CounterStrike-10K**<sup>3</sup> (`10k`) | ⏳ In progress *(pending HF storage grant)* | Dust II | RGB, audio, actions, states, events, cameras, boxes, masks<sup>2</sup> | ~500K | ~10,000 | — |
 | **CounterStrike-25K**<sup>3</sup> (`25k`) | ⏳ In progress *(pending HF storage grant)* | 8 maps | RGB, audio, actions, states, events, cameras, boxes, masks<sup>2</sup> | ~1.3M | ~25,000 | — |
