@@ -99,12 +99,17 @@ class CounterStrikeDataset:
         reader._set_options(sequence_length, stride, modalities)
         revision = HfApi().dataset_info(repo_id).sha
         download = partial(hf_hub_download, repo_id, repo_type="dataset", revision=revision)
-        matches = pd.read_parquet(download(f"releases/{release}/matches.parquet"), columns=["match_id", "split"])
+        release_path = f"releases/{release}"
+        matches = pd.read_parquet(download(f"{release_path}/matches.parquet"), columns=["match_id", "split"])
         if split is not None:
             matches = matches[matches.split.eq(split)]
-        shards = pd.read_parquet(download("indexes/shards.parquet"))
+
+        # Tiny includes selected shards and rounds from each match.
+        shards_path = f"{release_path}/shards.parquet" if release == "tiny" else "indexes/shards.parquet"
+        clips_path = f"{release_path}/clips.parquet" if release == "tiny" else "metadata/clips.parquet"
+        shards = pd.read_parquet(download(shards_path))
         shards = shards[shards.match_id.isin(matches.match_id)].sort_values("file")
-        clips = pd.read_parquet(download("metadata/clips.parquet")).rename(columns={"num_frames": "frames"})
+        clips = pd.read_parquet(download(clips_path)).rename(columns={"num_frames": "frames"})
         clips = clips[clips.match_id.isin(matches.match_id)].sort_values(["match_id", "round_idx", "pov_idx"])
         if not (matches.match_id.isin(shards.match_id).all() and matches.match_id.isin(clips.match_id).all()):
             raise ValueError("Release matches are missing from the clip or shard index")

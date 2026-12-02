@@ -66,10 +66,13 @@ The dataset family shares a unified 8-map capture, QA, annotation, and WebDatase
 
 | Release | Status | Maps | Modalities | Clips | POV-Hours | Sync Hours |
 |---|---|---|---|---:|---:|---:|
+| **[CounterStrike-Tiny](https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset/tree/main/releases/tiny)** (`tiny`) | ✅ Uploaded | Dust II | RGB, stereo audio, actions, states, optional 0.1K annotations | 730 | 12.48 | — |
 | **CounterStrike-0.1K** (`0.1k`) | ✅ Uploaded | 8 maps | RGB, audio, actions, states, events, cameras, poses, boxes, masks, **depth**<sup>1</sup> | 7,580 | 137.62 | 18.25 |
 | **CounterStrike-1K** (`1k`) | ✅ Uploaded | 8 maps | RGB, audio, actions, states, events, cameras, poses, boxes, masks | 65,080 | 1,208.91 | 159.40 |
 | **CounterStrike-10K**<sup>3</sup> (`10k`) | ⏳ In progress *(pending HF storage grant)* | Dust II | RGB, audio, actions, states, events, cameras, boxes, masks<sup>2</sup> | ~500K | ~10,000 | — |
 | **CounterStrike-25K**<sup>3</sup> (`25k`) | ⏳ In progress *(pending HF storage grant)* | 8 maps | RGB, audio, actions, states, events, cameras, boxes, masks<sup>2</sup> | ~1.3M | ~25,000 | — |
+
+CounterStrike-Tiny includes 73 Dust II rounds and 9.99 train POV-hours. Base shards total 20.1 GB. Use `release="tiny"` in the quickstart, or [download the manifests and downloader](https://github.com/AnirudhhRamesh/CounterStrike-Dataset/releases/tag/counterstrike-tiny).
 
 > <sup>1</sup> Lossless 16-bit depth files are very large on disk, so depth is included only for CounterStrike-0.1K (~100+ POV-hours).
 > <sup>2</sup> 3D skeletal poses are not included for CounterStrike-10K and CounterStrike-25K due to storage size constraints, but can be uploaded with community demand and a Hugging Face storage grant increase.
