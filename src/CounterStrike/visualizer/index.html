@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Round review · Counter-Strike</title>
+<link rel="stylesheet" href="/review.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Round review</h1>
+  <nav aria-label="Release selection">
+    <label>Match <select id="match"></select></label>
+    <label>Round <select id="round"></select></label>
+  </nav>
+</header>
+<section class="transport" aria-label="Playback controls">
+  <div class="controls">
+    <button id="play" disabled title="Play or pause (Space)">Play</button>
+    <button id="back" title="Back five seconds">−5 s</button>
+    <button id="prev" title="Previous frame (left arrow)">‹ Frame</button>
+    <button id="next" title="Next frame (right arrow)">Frame ›</button>
+    <button id="ahead" title="Forward five seconds">+5 s</button>
+    <output id="time">0:00.00</output>
+    <label><input type="checkbox" id="hud" checked> Game HUD</label>
+    <label><input type="checkbox" id="masks" checked> Masks</label>
+    <button id="mute" aria-pressed="false">Mute</button>
+  </div>
+  <input type="range" id="seek" min="0" max="1" step="any" value="0" aria-label="Round playhead">
+  <div class="timeline" id="timeline" aria-label="Key round events"></div>
+  <div class="info"><output id="tick"></output><label>Jump to event <select id="event"><option>Choose event</option></select></label></div>
+</section>
+<p role="status" id="status">Opening release…</p>
+<p role="alert" id="error" hidden></p>
+<section><h2><i class="ct"></i>Counter-Terrorists</h2><div id="ct" class="row"></div></section>
+<section><h2><i class="t"></i>Terrorists</h2><div id="t" class="row"></div></section>
+<footer id="mask-legend" aria-labelledby="legend-title" hidden>
+  <div class="legend-heading"><h2 id="legend-title">Mask colors</h2><div id="dropped-color"></div></div>
+  <div id="legend"></div>
+</footer>
+</main>
+<template id="tile">
+<article>
+  <button class="player" title="Listen to this player"><i></i><strong></strong><span></span></button>
+  <div class="picture">
+    <video playsinline muted preload="metadata"></video>
+    <canvas class="game-hud" hidden aria-label="Recorded game HUD"></canvas><span class="ended"></span>
+  </div>
+  <canvas class="wave" height="30" width="420" title="Full-round left and right audio. Click to seek."></canvas>
+  <div class="timeline events"></div>
+</article>
+</template>
+<audio id="audio" preload="auto"></audio>
+<script type="module" src="/review.js"></script>
+</body>
+</html>

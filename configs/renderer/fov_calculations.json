@@ -1,0 +1,98 @@
+{
+  "description": "FOV measured from CS2 camera projection matrices after zoom settled.",
+  "reference_game_build": {
+    "patch_version": "1.41.9.0",
+    "client_sha256": "eba5345cb05eb4a72cc2942f6c25c89a44c0f9d8913b6de0af41c6e5e4bebcd1"
+  },
+  "resolution": [
+    1280,
+    720
+  ],
+  "source": "measured engine world projection",
+  "stable_zoom_states_only": true,
+  "per_frame_calibration": false,
+  "weapons": {
+    "8": {
+      "weapon_name": "aug",
+      "0": {
+        "horizontal_degrees": 106.26019596567032,
+        "vertical_degrees": 73.73978381697177
+      },
+      "1": {
+        "horizontal_degrees": 57.82239972841026,
+        "vertical_degrees": 34.51587413826487
+      }
+    },
+    "9": {
+      "weapon_name": "awp",
+      "0": {
+        "horizontal_degrees": 106.26019596567032,
+        "vertical_degrees": 73.73978381697177
+      },
+      "1": {
+        "horizontal_degrees": 51.77400692476912,
+        "vertical_degrees": 30.536943970938
+      },
+      "2": {
+        "horizontal_degrees": 13.307141104799294,
+        "vertical_degrees": 7.5083330377747615
+      }
+    },
+    "11": {
+      "weapon_name": "g3sg1",
+      "0": {
+        "horizontal_degrees": 106.26019596567032,
+        "vertical_degrees": 73.73978381697177
+      },
+      "1": {
+        "horizontal_degrees": 51.77400692476912,
+        "vertical_degrees": 30.536943970938
+      },
+      "2": {
+        "horizontal_degrees": 19.912155608683534,
+        "vertical_degrees": 11.278141523071296
+      }
+    },
+    "38": {
+      "weapon_name": "scar20",
+      "0": {
+        "horizontal_degrees": 106.26019596567032,
+        "vertical_degrees": 73.73978381697177
+      },
+      "1": {
+        "horizontal_degrees": 51.77400692476912,
+        "vertical_degrees": 30.536943970938
+      },
+      "2": {
+        "horizontal_degrees": 19.912155608683534,
+        "vertical_degrees": 11.278141523071296
+      }
+    },
+    "39": {
+      "weapon_name": "sg556",
+      "0": {
+        "horizontal_degrees": 106.26019596567032,
+        "vertical_degrees": 73.73978381697177
+      },
+      "1": {
+        "horizontal_degrees": 57.82239972841026,
+        "vertical_degrees": 34.51587413826487
+      }
+    },
+    "40": {
+      "weapon_name": "ssg08",
+      "0": {
+        "horizontal_degrees": 106.26019596567032,
+        "vertical_degrees": 73.73978381697177
+      },
+      "1": {
+        "horizontal_degrees": 51.77400692476912,
+        "vertical_degrees": 30.536943970938
+      },
+      "2": {
+        "horizontal_degrees": 19.912155608683534,
+        "vertical_degrees": 11.278141523071296
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Preprocess a demos folder, then render and postprocess the accepted matches.
+demo_config: configs/dataset/demo_config.yaml
+render_config: configs/renderer/render.yaml
+verification_config: configs/dataset/verification_config.yaml
+annotation_config: configs/annotations/annotation_config.yaml
+
+# Shuffle rounds within each match when packing shards.
+seed: 42
+annotation_assets: {}
+generate_boxes: true
+# Set to 16 in the run configuration for the benchmarked G6e L40S host.
+mask_workers: 6

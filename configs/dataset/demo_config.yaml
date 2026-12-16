@@ -1,0 +1,12 @@
+# CS2 demo and label timing uses 64 ticks per second.
+tick_rate: 64
+
+# Keep about this many player positions per second in returned movement traces.
+sample_hz: 4
+
+# Keep rounds whose live play lasts between these limits.
+min_round_seconds: 10
+max_round_seconds: 180
+
+# Keep this much footage after death, without crossing the safe round boundary.
+death_tail_seconds: 1.5

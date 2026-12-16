@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Rajdhani; src: url("assets/fonts/Rajdhani-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: Rajdhani; src: url("assets/fonts/Rajdhani-SemiBold.ttf"); font-weight: 600; }
+</style>
+<script type="module">
+import {loadHudAssets} from "./overlay.js";
+import {drawVideoHUD, HUD_WIDTH, HUD_HEIGHT} from "./video-hud.js";
+
+const assets = await loadHudAssets();
+const atlas = document.createElement("canvas");
+const tile = document.createElement("canvas");
+
+window.renderSampleHUD = ({views, width, height, columns, mapName, round, showActions, showState}) => {
+  atlas.width = width * columns;
+  atlas.height = height * Math.ceil(views.length / columns);
+  tile.width = width;
+  tile.height = height;
+  const output = atlas.getContext("2d");
+  const ctx = tile.getContext("2d");
+  ctx.scale(width / HUD_WIDTH, height / HUD_HEIGHT);
+  const roster = showState ? views.filter(Boolean).map(({state, pov, team}) => ({
+    pov, team, health: state.health, alive: state.player_alive,
+    pos_x: state.pos_x, pos_y: state.pos_y, yaw: state.yaw,
+  })) : [];
+  views.forEach((view, index) => {
+    if (!view) return;
+    drawVideoHUD(ctx, view.action, view.state, {
+      pov: view.pov, team: view.team, mapName, round, showActions, showState, roster,
+      weapons: assets.weapons, icons: assets.icons,
+      radar: mapName === "de_dust2" ? assets.radar : null,
+    });
+    output.drawImage(tile, (index % columns) * width, Math.floor(index / columns) * height);
+  });
+  return atlas.toDataURL().split(",")[1];
+};
+</script>
