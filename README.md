@@ -158,6 +158,12 @@ To generate datasets locally or on AWS from raw CS2 `.dem` files, see [scripts/R
 
 ---
 
+## Limitations & Bugs
+
+- **Occasional full-screen player bounding boxes:** The 2D player bounding boxes currently uploaded in `annotations/map=<map>/match=<match_id>/visibility.parquet` were generated with an earlier buggy version of the bounding-box code, which occasionally produces full-screen player bounding boxes. The current bounding-box generation code in this repository ([`boxes.py`](src/CounterStrike/dataset/annotations/masks/boxes.py), [`visibility.py`](src/CounterStrike/dataset/annotations/masks/visibility.py), and [`generate_bboxes.py`](scripts/annotations/generate_bboxes.py)) is correct, and we still need to regenerate and re-upload the bounding boxes on the dataset.
+
+---
+
 ## Featured Works & Suggestions
 
 Built something with CounterStrike-Dataset? I'm happy to feature and reshare works built on this dataset. I'm also very open to feedback and ideas to improve the dataset — feel free to email me at `anirudhh[dot]ramesh[at]gmail[dot]com`.
